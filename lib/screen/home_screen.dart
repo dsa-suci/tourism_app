@@ -1,0 +1,21 @@
+import 'package:flutter/material.dart';
+import 'package:tourism_app/model/tourism.dart';
+import 'package:tourism_app/screen/tourism_card.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: ListView.builder(
+        itemCount: tourismList.length,
+        itemBuilder: (context, index) {
+          final tourism = tourismList[index];
+
+          return TourismCard(tourism: tourism);
+        },
+      ),
+    );
+  }
+}
